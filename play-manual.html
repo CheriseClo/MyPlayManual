@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherry's Play Manual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #fdf6f0;
+    color: #3a3028;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    font-weight: normal;
+    text-align: center;
+    color: #8b6f5e;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #b09080;
+    margin-bottom: 28px;
+    letter-spacing: 0.08em;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .tab {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #d4b8a8;
+    background: transparent;
+    color: #8b6f5e;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .tab.active, .tab:hover {
+    background: #8b6f5e;
+    color: #fdf6f0;
+    border-color: #8b6f5e;
+  }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid #ede0d4;
+    box-shadow: 0 2px 8px rgba(139,111,94,0.06);
+  }
+  .card-title {
+    font-size: 0.95rem;
+    color: #6b4f3f;
+    margin-bottom: 8px;
+  }
+  .card-body {
+    font-size: 0.8rem;
+    color: #6b5a52;
+    line-height: 1.8;
+  }
+  .section-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b09080;
+    margin: 24px 0 10px;
+  }
+  .note-box {
+    background: #fef9f0;
+    border: 1px solid #f0dfc0;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.78rem;
+    color: #7a6040;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .highlight {
+    background: #f5ede8;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+    color: #8b5a40;
+  }
+
+  /* SHORTCUT BUTTONS */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .shortcut-btn {
+    background: white;
+    border: 1.5px solid #d4b8a8;
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Georgia', serif;
+  }
+  .shortcut-btn:hover {
+    background: #f5ede8;
+    border-color: #8b6f5e;
+  }
+  .shortcut-emoji {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .shortcut-label {
+    font-size: 0.74rem;
+    color: #6b4f3f;
+    line-height: 1.4;
+  }
+  .shortcut-detail {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.76rem;
+    color: #8b6f5e;
+    line-height: 1.6;
+    text-align: left;
+    background: #fef9f0;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .shortcut-btn.expanded .shortcut-detail {
+    display: block;
+  }
+
+  /* QUESTION MAP */
+  .qmap-step {
+    display: none;
+  }
+  .qmap-step.active {
+    display: block;
+  }
+  .question-box {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #ede0d4;
+    text-align: center;
+  }
+  .question-text {
+    font-size: 0.95rem;
+    color: #6b4f3f;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .answer-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .answer-btn {
+    background: #fdf6f0;
+    border: 1.5px solid #d4b8a8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: #6b4f3f;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .answer-btn:hover {
+    background: #f5ede8;
+    border-color: #8b6f5e;
+  }
+  .result-box {
+    background: #f5ede8;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #d4b8a8;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    font-size: 0.85rem;
+    color: #6b4f3f;
+    margin-bottom: 8px;
+  }
+  .result-body {
+    font-size: 0.8rem;
+    color: #6b5a52;
+    line-height: 1.8;
+  }
+  .restart-btn {
+    background: transparent;
+    border: 1.5px solid #8b6f5e;
+    border-radius: 20px;
+    padding: 8px 20px;
+    color: #8b6f5e;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    margin-top: 14px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover {
+    background: #8b6f5e;
+    color: #fdf6f0;
+  }
+
+  /* PROFILE */
+  .profile-card {
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ede0d4;
+  }
+  .profile-title {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  .profile-body {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  .p1 { background: #fef0e8; color: #7a4a30; }
+  .p2 { background: #e8f0fe; color: #304a7a; }
+  .p3 { background: #f0e8fe; color: #4a307a; }
+  .p4 { background: #e8fee8; color: #2a5a2a; }
+  .p5 { background: #fee8f0; color: #7a3050; }
+</style>
+</head>
+<body>
+
+<h1>Sherry's Play Manual</h1>
+<p class="subtitle">a reminder of who you are and how you actually work</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('shortcuts')">Play Shortcuts</button>
+  <button class="tab" onclick="show('qmap')">Question Map</button>
+  <button class="tab" onclick="show('profile')">This Is You</button>
+  <button class="tab" onclick="show('tips')">Play Tips</button>
+</div>
+
+<!-- PLAY SHORTCUTS -->
+<div id="shortcuts" class="panel active">
+  <div class="note-box">
+    When you feel the boulder appearing — come here first. Tap any shortcut to expand it.
+  </div>
+
+  <div class="shortcut-grid">
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🤲</span>
+      <span class="shortcut-label">Shake it off</span>
+      <div class="shortcut-detail">Stand up and shake your hands out for 10 seconds. Literally like flicking water off. This physically discharges the freeze response from your nervous system. Ridiculous looking. Actually works.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🎮</span>
+      <span class="shortcut-label">I'm just playing</span>
+      <div class="shortcut-detail">Say it out loud — "I'm just playing." Not as an affirmation. As a literal signal to your nervous system that the stakes just dropped. Nothing is riding on this. This is an experiment. You're just seeing what happens.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🎵</span>
+      <span class="shortcut-label">Play playlist</span>
+      <div class="shortcut-detail">Have one specific playlist that only comes on when you want to be in play mode. Your nervous system will learn to associate it with that state. Over time it becomes an instant shortcut back to play.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🌊</span>
+      <span class="shortcut-label">Catch the wave</span>
+      <div class="shortcut-detail">Feel a sudden burst of energy or inspiration? That's your Sacral wave peak. Move immediately — don't plan it, don't schedule it, don't wait for the right time. Open the laptop and go right now. Waves don't wait.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🎙️</span>
+      <span class="shortcut-label">Voice it first</span>
+      <div class="shortcut-detail">Feeling stuck writing a pitch or caption? Stop typing. Voice note it to yourself like you're telling a friend. Just talk. Then clean it up after. Your Gemini Moon thinks out loud — words flow completely differently when spoken.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🔬</span>
+      <span class="shortcut-label">It's an experiment</span>
+      <div class="shortcut-detail">Reframe whatever you're about to do as an experiment. Not a pitch — an experiment. Not a networking conversation — an experiment. Experiments cannot fail. They only produce information. Your 3 line already knows this.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">👀</span>
+      <span class="shortcut-label">5 min reset</span>
+      <div class="shortcut-detail">Close everything. Do something completely unrelated for 5 minutes. Not avoidance — a genuine reset. Make tea, look out the window, doodle. Come back when slightly less flooded. Body first, then brain.</div>
+    </div>
+    <div class="shortcut-btn" onclick="toggleShortcut(this)">
+      <span class="shortcut-emoji">🧲</span>
+      <span class="shortcut-label">Collect, don't convince</span>
+      <div class="shortcut-detail">Reframe every interaction from "can I get something from this person" to "is this person interesting to me?" You're not hunting. You're collecting interesting humans. Some will naturally want what you offer. Zero pressure.</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    💡 Remember: The shortcuts work best as <strong>prevention</strong>. Use them the moment you feel the shift from play to performance starting — not after you're already fully frozen.
+  </div>
+</div>
+
+<!-- QUESTION MAP -->
+<div id="qmap" class="panel">
+
+  <div class="note-box">
+    Answer honestly. Let it lead you. There are no wrong answers here.
+  </div>
+
+  <!-- Step 1 -->
+  <div class="qmap-step active" id="q1">
+    <div class="question-box">
+      <div class="question-text">How are you feeling right now?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('q2')">😶 Frozen. Blank. Can't move.</button>
+        <button class="answer-btn" onclick="goTo('q3')">😰 Overwhelmed. Everything feels like too much.</button>
+        <button class="answer-btn" onclick="goTo('q4')">😐 Flat. No energy. Nothing feels appealing.</button>
+        <button class="answer-btn" onclick="goTo('q5')">✨ Okay actually. A little spark is there.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 - Frozen -->
+  <div class="qmap-step" id="q2">
+    <div class="question-box">
+      <div class="question-text">You're frozen. Your body needs to move before your brain can help you. Which feels most doable right now?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('r1')">🤲 Shake my hands out for 10 seconds</button>
+        <button class="answer-btn" onclick="goTo('r1')">🚶 Stand up and walk to another room</button>
+        <button class="answer-btn" onclick="goTo('r1')">🎵 Put my play playlist on right now</button>
+        <button class="answer-btn" onclick="goTo('r1')">☕ Make something to drink and just breathe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 - Overwhelmed -->
+  <div class="qmap-step" id="q3">
+    <div class="question-box">
+      <div class="question-text">Everything feels like too much. What's actually happening?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('q3a')">The whole VA business mountain just appeared in my head</button>
+        <button class="answer-btn" onclick="goTo('q3b')">I started something and now it feels like a performance</button>
+        <button class="answer-btn" onclick="goTo('q3c')">I don't know where to start so I can't start at all</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3a -->
+  <div class="qmap-step" id="q3a">
+    <div class="question-box">
+      <div class="question-text">The whole mountain appeared. Let's shrink it. If you could only do ONE tiny thing today — not the most important thing, just the one that feels most alive right now — what would it be?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('r2')">I actually know what it is</button>
+        <button class="answer-btn" onclick="goTo('r3')">I genuinely don't know — mind is blank</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3b -->
+  <div class="qmap-step" id="q3b">
+    <div class="question-box">
+      <div class="question-text">It shifted into performance mode. What triggered it?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('r4')">I started thinking about whether it would work or get a response</button>
+        <button class="answer-btn" onclick="goTo('r4')">I started comparing it to what others do</button>
+        <button class="answer-btn" onclick="goTo('r4')">I started thinking someone might judge it</button>
+        <button class="answer-btn" onclick="goTo('r4')">I don't know it just happened automatically</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3c -->
+  <div class="qmap-step" id="q3c">
+    <div class="result-box">
+      <div class="result-title">When you don't know where to start 🌀</div>
+      <div class="result-body">
+        You don't need to find the perfect starting point. You need to lower the bar so far that starting is almost accidental.<br><br>
+        Open one tab. Just one. Whatever feels least heavy. A message draft. Your Alignable profile. A voice note to yourself about an idea. Don't decide what it becomes. Just open the tab and see what happens.<br><br>
+        You're not starting a task. You're just looking at something.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <!-- Step 4 - Flat -->
+  <div class="qmap-step" id="q4">
+    <div class="question-box">
+      <div class="question-text">You're flat and nothing feels appealing. How long have you been feeling this way?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('r5')">Just today / this afternoon</button>
+        <button class="answer-btn" onclick="goTo('r6')">A few days</button>
+        <button class="answer-btn" onclick="goTo('r7')">A while — it's been heavy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 - Spark -->
+  <div class="qmap-step" id="q5">
+    <div class="question-box">
+      <div class="question-text">There's a little spark. What does it want to do?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="goTo('r8')">Talk to someone / message someone</button>
+        <button class="answer-btn" onclick="goTo('r9')">Create something — write, design, make</button>
+        <button class="answer-btn" onclick="goTo('r10')">Learn something / go down a rabbit hole</button>
+        <button class="answer-btn" onclick="goTo('r11')">I'm not sure — it's faint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="qmap-step" id="r1">
+    <div class="result-box">
+      <div class="result-title">Body first, always 🤲</div>
+      <div class="result-body">
+        Do whichever you chose. Right now. Before reading anything else.<br><br>
+        Come back after. When your body has moved even slightly, your brain can access something it couldn't before. You can't think your way out of freeze — you have to move your way out.<br><br>
+        After your body reset — ask yourself: "What would I do right now if nobody was watching and nothing was riding on this?" See what comes up. Even a flicker counts.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r2">
+    <div class="result-box">
+      <div class="result-title">You know what it is — go do that 🌊</div>
+      <div class="result-body">
+        That knowing IS your Sacral responding. Don't negotiate with it, don't wait for better conditions, don't make it bigger than it is.<br><br>
+        Just go do the one thing. Remind yourself: this is an experiment. Nothing is riding on it. You're just playing.<br><br>
+        Set a timer for 20 minutes if it helps you start. But once you're in — follow the energy wherever it goes.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r3">
+    <div class="result-box">
+      <div class="result-title">Blank mind means rest, not push 😌</div>
+      <div class="result-body">
+        When your Sacral has no response — not even a flicker — that's not laziness. That's your Generator telling you the tank is empty right now.<br><br>
+        The move here is not to force an answer. It's to do something genuinely restorative — lofi, colouring, rest, a walk — and let your Sacral recharge.<br><br>
+        The response will come back. It always does. But not from pushing.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r4">
+    <div class="result-box">
+      <div class="result-title">You caught the performance shift 🎭→🎮</div>
+      <div class="result-body">
+        The moment you noticed it, you already interrupted it. That's huge.<br><br>
+        Now say out loud: "I'm just playing." Literally say it.<br><br>
+        Then ask: "What would I do right now if nobody was watching and nothing was riding on this?"<br><br>
+        If your mind goes blank — that's okay. Close the tab. Shake your hands out. Come back in 5 minutes. The play version of you is still in there. She just needs the performance pressure to leave the room first.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r5">
+    <div class="result-box">
+      <div class="result-title">Just today — this is an afternoon slump 🌅</div>
+      <div class="result-body">
+        You know you get afternoon slumps — especially when you've been up early. This flatness is physical, not permanent.<br><br>
+        Eat something if you haven't. Rest for 20 minutes without guilt. Put your play playlist on.<br><br>
+        Don't make any decisions about your business or your life right now. This version of you is tired, not stuck. They're different things.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r6">
+    <div class="result-box">
+      <div class="result-title">A few days flat — your wave is low 🌊</div>
+      <div class="result-body">
+        As an Emotional Generator your wave naturally dips. A few days of flatness is part of your cycle — not a sign something is wrong with you or your business.<br><br>
+        The worst thing to do in a wave low is make big decisions or force output. The best thing is to do small, gentle things that keep the door open without demanding much.<br><br>
+        One message. One voice note. One piece of content saved as a draft. Just enough to stay connected to it without performing.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r7">
+    <div class="result-box">
+      <div class="result-title">It's been heavy 🤍</div>
+      <div class="result-body">
+        When it's been heavy for a while, business growth isn't the priority right now. You are.<br><br>
+        The VA business will still be there. Your ideas aren't going anywhere. Your skills aren't disappearing.<br><br>
+        Right now the most important thing is getting your nervous system back to a baseline where play is even possible. Rest. Eat. Move gently. Let someone in.<br><br>
+        You can't pour from an empty cup and you can't play from a depleted nervous system. Filling the cup IS the work right now.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r8">
+    <div class="result-box">
+      <div class="result-title">Talk to someone 💬</div>
+      <div class="result-body">
+        Your Gemini Moon is activated. This is your most natural selling mode — just genuine conversation.<br><br>
+        Pick one person who feels interesting or warm right now. Send them a message. Not a pitch — just a real message. See where it goes.<br><br>
+        You're not selling. You're collecting an interesting human. That's it.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r9">
+    <div class="result-box">
+      <div class="result-title">Create something ✨</div>
+      <div class="result-body">
+        Your Libra placements are activated — beauty and creation are calling.<br><br>
+        Don't decide what it's for yet. Just make the thing. A caption, a graphic, a voice note, a list of ideas. Let it be unfinished and imperfect.<br><br>
+        Half-baked and real is more magnetic than polished and performed. Your 3 line in process is genuinely compelling to people.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r10">
+    <div class="result-box">
+      <div class="result-title">Go down the rabbit hole 🔍</div>
+      <div class="result-body">
+        Your Gemini Moon loves this and it's actually productive for your business.<br><br>
+        Follow the curiosity. A podcast, a thread, someone's content, a new tool, a concept you've been meaning to explore. Let yourself get genuinely interested in something.<br><br>
+        Inspiration often arrives through the side door — when you're not forcing it, something clicks and suddenly you know exactly what you want to say or do.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+  <div class="qmap-step" id="r11">
+    <div class="result-box">
+      <div class="result-title">Faint spark — protect it 🕯️</div>
+      <div class="result-body">
+        Don't blow it out by demanding too much of it.<br><br>
+        Put your play playlist on. Make your space feel cozy — candle, tidy desk, something pretty. Just set the scene without deciding what happens in it.<br><br>
+        Then ask softly: "What would I do right now if nobody was watching?" Don't force an answer. Just leave the question open and see what floats up in the next few minutes.
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Start over 🔄</button>
+  </div>
+
+</div>
+
+<!-- THIS IS YOU -->
+<div id="profile" class="panel">
+  <p class="section-title">Read this when you forget who you are</p>
+
+  <div class="profile-card p1">
+    <div class="profile-title">🌊 You're an Emotional Generator</div>
+    <div class="profile-body">
+      Your energy is your superpower — but it's wave-based, not linear. You have peaks of genuine inspiration and troughs of flatness. Both are normal. Both are part of your design.<br><br>
+      You are built to respond to what lights you up — not to initiate from your head. When you force things your energy has no response to, you deplete fast. When you follow genuine Sacral responses, you can work for hours and feel satisfied.<br><br>
+      Your decisions need time. Not because you're indecisive — because your clarity comes after riding your emotional wave, not in the heat of the moment. Sleep on things. Let yourself feel the full spectrum before deciding.
+    </div>
+  </div>
+
+  <div class="profile-card p2">
+    <div class="profile-title">🔬 You're a 3/5 — The Experimental Magnetic One</div>
+    <div class="profile-body">
+      Your 3 line means you learn through direct experience — through trying things, finding what doesn't work, and gaining wisdom from it. Every "failed" attempt is not failure. It's your specific mode of downloading knowledge. You are literally designed for trial and error.<br><br>
+      Your 5 line means people naturally see something in you before you've said a word. You carry a magnetism that draws people to you. This is a gift — but it also means people project expectations onto you that aren't yours to carry.<br><br>
+      You need protected alone time to process and regenerate — and then you emerge with something real to offer.
+    </div>
+  </div>
+
+  <div class="profile-card p3">
+    <div class="profile-title">♎ You're a Double Libra Sun + Rising</div>
+    <div class="profile-body">
+      Venus rules you — twice. You are wired for beauty, harmony, and aesthetics. Your environment deeply affects your internal state. A beautiful, calm space makes everything more possible for you.<br><br>
+      You see all sides of everything — which makes you thoughtful and fair, but also prone to decision paralysis. Every micro-decision costs you more energy than it does most people. Pre-deciding things is not rigidity for you — it's medicine.<br><br>
+      You also need fairness and meaning in what you do. Work that feels undervalued or misaligned with your sense of balance creates deep internal resistance.
+    </div>
+  </div>
+
+  <div class="profile-card p4">
+    <div class="profile-title">👯 You have a Gemini Moon</div>
+    <div class="profile-body">
+      Your emotional world lives in your mind and your words. You process feelings by talking, writing, and moving through ideas. You are emotionally restored by conversation, learning, variety, and mental stimulation.<br><br>
+      Monotony suffocates you emotionally. You need enough novelty and movement to feel alive — but not so much stimulation that you scatter.<br><br>
+      Rest for you is not blankness. You restore best through gentle mental engagement — a podcast, light reading, a casual conversation, music. Pure emptiness doesn't work for your moon.
+    </div>
+  </div>
+
+  <div class="profile-card p5">
+    <div class="profile-title">🎭 Play vs Performance — Your Core Dynamic</div>
+    <div class="profile-body">
+      Play is your natural state. Curiosity, experimentation, trying things just to see — that's who you actually are.<br><br>
+      The moment something shifts from play to performance — when there's an outcome attached, an expectation, a sense of being watched or evaluated — your Sacral withdraws. The energy disappears. This happens automatically and fast.<br><br>
+      <strong>The freeze response:</strong> When you're fully in performance mode, your mind goes blank. You can't think your way out of this. Your body has to move first — shake, stand up, walk, breathe — before your brain can access anything.<br><br>
+      <strong>The reset question</strong> (use it before freeze, not during): "What would I do right now if nobody was watching and nothing was riding on this?"<br><br>
+      <strong>The reframe that always works:</strong> It's an experiment. Experiments cannot fail.
+    </div>
+  </div>
+</div>
+
+<!-- PLAY TIPS -->
+<div id="tips" class="panel">
+  <p class="section-title">Ways to stay in play mode</p>
+
+  <div class="card">
+    <div class="card-title">🎮 Make it a game, literally</div>
+    <div class="card-body">Instead of "I need to send 5 pitches this week" try "I wonder what happens if I message 3 people today." Same action. Completely different energy. One is a task. One is curiosity. Your Sacral responds to curiosity, not obligation.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌊 Ride the wave, don't schedule the wave</div>
+    <div class="card-body">When you feel a sudden burst of excitement about your business — that's your wave peak. Move on it immediately. Not Monday at 2pm because the schedule says so. Right then. Keep your phone or laptop close enough that when the wave comes you can catch it.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✨ Make your environment do the work</div>
+    <div class="card-body">A beautiful, cozy, aesthetically pleasing workspace literally makes play more accessible for you. Candle, lofi, pretty notebook, tidy desk — that's not indulgence. That's your Libra placements setting the stage for your best energy. Your environment is part of your system.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎙️ Voice over text always</div>
+    <div class="card-body">When you're trying to write a pitch or caption and it feels forced — stop typing. Voice note it to yourself first. Just talk like you're telling a friend. Then clean it up after. Your Gemini Moon thinks out loud. Words flow completely differently when spoken vs stared at on a blank page.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏗️ Let yourself be half-baked out loud</div>
+    <div class="card-body">Your 5 line makes people project polish onto you. But your 3 line is most magnetic when it's in process — figuring things out, sharing what it's discovering. "I've been trying this and here's what I'm noticing" is more compelling than any polished pitch. People trust the journey more than the arrival.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧲 Collect, don't convince</div>
+    <div class="card-body">Reframe every interaction from "can I get something from this person" to "is this person interesting to me?" You're not hunting for clients. You're collecting interesting humans. Some will naturally want what you offer. That shift removes the performance pressure almost entirely.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎵 The play playlist</div>
+    <div class="card-body">One specific playlist only used in play mode. Your nervous system will learn to associate it with that state. Over time it becomes a shortcut — put it on and something in you shifts almost automatically toward creativity and ease.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📖 Your story IS your content</div>
+    <div class="card-body">You're a 3 line. You have a million "I tried this and here's what happened" stories. That is your content. Your experiments, your pivots, your lessons — people find that irresistible and real. You don't need to be the expert. You need to be honestly in the process.</div>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleShortcut(el) {
+  el.classList.toggle('expanded');
+}
+
+function goTo(id) {
+  document.querySelectorAll('.qmap-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function restart() {
+  document.querySelectorAll('.qmap-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('q1').classList.add('active');
+}
+</script>
+
+</body>
+</html>
